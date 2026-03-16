@@ -1,238 +1,137 @@
-A-1
-Creating Local and Remote Repository using Git
+# DevOps Lab Programs
 
-Commands to demonstrate creating a project in local and remote repository using Git Bash and GitHub, applying the following commands:
+## Program 1 – Creating Local and Remote Repository using Git
 
-init, status, log, add, commit, push, config, clone, reset.
-
-First Time Pushing Code into a New Repository
-Step 1: Configure Git
+### Configure Git
+```bash
 git config --global user.name "YourName"
 git config --global user.email "your_email@example.com"
-Step 2: Initialize Repository
+```
+
+### Initialize Repository
+```bash
 git init
-Step 3: Check Repository Status
+```
+
+### Check Repository Status
+```bash
 git status
-Step 4: Add Files
+```
+
+### Add Files
+```bash
 git add .
-Step 5: Commit Files
+```
+
+### Commit Files
+```bash
 git commit -m "Initial commit"
-Step 6: View Commit History
+```
+
+### View Commit History
+```bash
 git log
-Step 7: Add Remote Repository
+```
+
+### Add Remote Repository
+```bash
 git remote add origin https://github.com/username/repository-name.git
-Step 8: Push Code to GitHub
+```
+
+### Push Code to GitHub
+```bash
 git push -u origin master
-Step 9: Clone Repository
+```
+
+### Clone Repository
+```bash
 git clone https://github.com/username/repository-name.git
-Step 10: Reset Commits
+```
+
+### Reset Commits
+```bash
 git reset --soft HEAD~1
 git reset --hard HEAD~1
-If the Repository Already Exists
-Step 1: Configure Git
-git config --global user.name "YourName"
-git config --global user.email your_email@example.com
-Step 2: Clone Repository
-git clone https://github.com/username/repository-name.git
-Step 3: Move to Repository Folder
-cd repository-name
-Step 4: Check Status
-git status
-Step 5: Add Files
-git add .
-Step 6: Commit Changes
-git commit -m "Updated commit"
-Step 7: View Commit Log
-git log
-Step 8: Push Changes
-git push -u origin master
-Step 9: Reset Commit (Soft)
-git reset --soft HEAD~1
-Step 10: Reset Commit (Hard)
-git reset --hard HEAD~1
-Errors and Solutions
-Error	Solution
-remote origin already exists	git remote remove origin
-Add remote again	git remote add origin https://github.com/username/repo.git
-Force update remote repository account	git remote set-url origin https://username@gitlab.com/username/project.git
-A-2
-GitHub Repository Operations
+```
 
-Demonstrate how to create a project in a remote repository and apply fork, merge, diff, merge conflict, branch, and pull request concepts.
+---
 
-Step 1: Create Repository in GitHub
+# Program 2 – GitHub Repository Operations
 
-Open GitHub
-
-Click New Repository
-
-Enter repository name: git-demo
-
-Step 2: Clone Repository to Local System
+### Clone Repository
+```bash
 git clone https://github.com/username/git-demo.git
 cd git-demo
-Step 3: Create a File and Write Content
+```
 
-Create a file named file1.txt
-
+### Create File Content
+```text
 Hello GitHub
-Step 4: Commit and Push
+```
+
+### Add, Commit and Push
+```bash
 git add file1.txt
 git commit -m "Initial commit"
 git push origin main
-Step 5: Create and Switch to Branch
+```
+
+### Create and Switch Branch
+```bash
 git branch feature1
 git checkout feature1
-Step 6: Modify File in Feature Branch
+```
 
-Edit file1.txt and add another line.
-
-Commit the changes:
-
+### Commit Changes in Feature Branch
+```bash
 git add file1.txt
 git commit -m "Feature branch update"
 git push origin feature1
-Step 7: Show Difference Between Branches
+```
+
+### Show Difference Between Branches
+```bash
 git diff main feature1
-Step 8: Create Merge Conflict
+```
+
+### Merge Branch
+```bash
 git checkout main
-
-Edit file1.txt and add another line.
-
-git add file1.txt
-git commit -m "Main branch change"
 git merge feature1
-Step 9: Resolve Conflict
+```
 
-Open file1.txt and resolve the conflict.
+---
 
-git add file1.txt
-git commit -m "Merge conflict resolved"
-git push origin main
-Step 10: Fork and Create Pull Request
+# Program 3 – Jenkins CI/CD Integration
 
-Open repository in GitHub
-
-Click Fork
-
-Modify the file in forked repository
-
-Click Pull Request
-
-Click Create Pull Request to request merge into original repository
-
-A-3
-Integrating GitHub Repository with Jenkins for CI/CD
-Requirements
-
-GitHub repository containing Java or Python files
-
-Jenkins installed
-
-Official website:
-https://www.jenkins.io
-
-Unlock Jenkins
-
-Open browser:
-
+### Start Jenkins
+```text
 http://localhost:8080
+```
 
-Jenkins will ask for the Administrator password.
-
-Get the password from:
-
+### Administrator Password Location
+```text
 C:\ProgramData\Jenkins\secrets\initialAdminPassword
+```
 
-Install Suggested Plugins.
-
-I. Manual Build Creation
-Steps
-
-Open Jenkins
-
-Click New Item
-
-Enter project name
-
-Select Freestyle Project
-
-Click OK
-
-Configure GitHub Repository
-
-Go to:
-
-Source Code Management → Git
-
-Enter your repository URL.
-
-Add Build Step
-
-Go to:
-
-Build → Add Build Step → Execute Windows Batch Command
-
-Example commands:
-
+### Example Build Commands
+```bash
 echo Hello Jenkins
 python file.py
 java Program.java
+```
 
-Save the job and click Build Now.
-
-II. Scheduled Build (Poll SCM)
-Steps
-
-Create Freestyle Project
-
-Configure Git repository
-
-Enable:
-
-Build Triggers → Poll SCM
-
-Add schedule:
-
+### Poll SCM Schedule
+```bash
 * * * * *
+```
 
-Add build step:
-
-Execute Windows Batch Command
-
-Example:
-
-echo Hello
-python app.py
-
-Save the job.
-
-Jenkins will detect repository changes and automatically start the build.
-
-III. Event-Based Automatic Build using GitHub Webhooks
-Jenkins Configuration
-
-Create Freestyle Project
-
-Configure Git repository
-
-Enable:
-
-GitHub hook trigger for GITScm polling
-Install and Run ngrok
+### Run ngrok
+```bash
 ngrok http 8080
-Configure Webhook in GitHub
+```
 
-Open repository
-
-Go to Settings → Webhooks
-
-Click Add Webhook
-
-Payload URL:
-
+### GitHub Webhook URL
+```text
 http://ngrok_generated_IP/github-webhook/
-
-Push changes to GitHub.
-
-Jenkins will automatically start the build when the webhook is triggered.
+```
